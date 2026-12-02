@@ -23,7 +23,9 @@ A hands-on project that builds the security foundation of a real AWS environment
 | Time from finding to automated fix | **10 sec** |
 | Human actions needed to remediate | 0 |
 | Detection alarms tested live | 2 (root sign-in, unauthorized API calls), evidence in the alarm screenshots below |
-| Incident report written (S3 exposure test) | [Read it](docs/incident-report-s3-block-public-access.md) |
+| Incident report written (Root Sign in) | [Read it](Files/incident-report-root-sign-in.md) |
+| Incident report written (Unauthorized API call) | [Read it](Files/incident-report-unauthorized-api-calls.md) |
+
 
 ---
 
@@ -137,7 +139,7 @@ I tested the full chain with a controlled change: disabling S3 Block Public Acce
 
 The function was first tested with a synthetic event, then with a real finding, so I could separate "the code works" from "the whole pipeline works".
 
-Full write-up: **[Incident report](docs/incident-report-s3-block-public-access.md)** (timeline, investigation, root cause, ATT&CK mapping, recommendations).
+Full write-up: **[Incident report](Files/incident-report-s3-block-public-access.md)** (timeline, investigation, root cause, ATT&CK mapping, recommendations).
 
 ![GuardDuty finding](docs/images/08-guardduty-finding.png)
 ![EventBridge rule](docs/images/09-eventbridge-rule.png)
