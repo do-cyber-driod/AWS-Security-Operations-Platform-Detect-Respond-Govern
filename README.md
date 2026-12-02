@@ -142,8 +142,8 @@ The function was first tested with a synthetic event, then with a real finding, 
 Full write-up: **[Incident report](Files/incident-report-s3-block-public-access.md)** (timeline, investigation, root cause, ATT&CK mapping, recommendations).
 
 ![GuardDuty finding](Files/images/08-guardduty-finding.png)
-![EventBridge rule](Files/images/09-eventbridge-rule .png)
-![Remediation email](Files/images/10-remediation-email .png)
+![EventBridge rule](Files/images/09-eventbridge-rule.png)
+![Remediation email](Files/images/10-remediation-email.png)
 
 ### 5. Investigation
 
