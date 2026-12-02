@@ -110,7 +110,7 @@ flowchart LR
 - Logs land in a bucket in the dedicated security account, with Block Public Access, versioning, lifecycle rules, and a policy that allows only CloudTrail to write.
 - Objects are encrypted with a **customer-managed KMS key**. The key policy was written by hand for cross-account use.
 
-![Log archive in S3](docs/images/04-log-archive-s3.png)
+![Log archive in S3](Files/images/04-log-archive-s3.png)
 
 ### 3. Alarms
 
@@ -121,8 +121,8 @@ CloudTrail also streams to CloudWatch Logs. Metric filters drive alarms that ema
 | Root account sign-in | Signed in as root | Alarm fired, email received |
 | Unauthorized API usage | Deliberate access-denied calls | Alarm fired, email received |
 
-![Root alarm](docs/images/05-root-alarm-email.png)
-![Unauthorized API alarm](docs/images/06-unauthorized-api-alarm-email.png)
+![Root alarm](Files/images/05-root-alarm-email.png)
+![Unauthorized API alarm](Files/images/06-unauthorized-api-alarm-email.png)
 
 ### 4. Threat detection and automated response
 
@@ -141,9 +141,9 @@ The function was first tested with a synthetic event, then with a real finding, 
 
 Full write-up: **[Incident report](Files/incident-report-s3-block-public-access.md)** (timeline, investigation, root cause, ATT&CK mapping, recommendations).
 
-![GuardDuty finding](docs/images/08-guardduty-finding.png)
-![EventBridge rule](docs/images/09-eventbridge-rule.png)
-![Remediation email](docs/images/10-remediation-email.png)
+![GuardDuty finding](Files/images/08-guardduty-finding.png)
+![EventBridge rule](Files/images/09-eventbridge-rule.png)
+![Remediation email](Files/images/10-remediation-email.png)
 
 ### 5. Investigation
 
@@ -156,7 +156,7 @@ An Athena table over the organization trail lets me answer questions such as:
 
 The Athena results below separate the human actions from the automation by actor, which let me rebuild the exact timeline of the test.
 
-![Athena timeline](docs/images/07-athena-query.png)
+![Athena timeline](Files/images/07-athena-query.png)
 
 > Account IDs, IP addresses, and location details are redacted in all screenshots.
 
