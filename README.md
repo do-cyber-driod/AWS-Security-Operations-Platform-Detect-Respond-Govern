@@ -22,8 +22,8 @@ A hands-on project that builds the security foundation of a real AWS environment
 | Time from risky change to detection (GuardDuty) | 6 min 35 sec |
 | Time from finding to automated fix | **10 sec** |
 | Human actions needed to remediate | 0 |
-| Detection alarms tested live | 2 (root sign-in, unauthorized API calls) |
-| Full incident report written | [Read it](docs/incident-report-s3-block-public-access.md) |
+| Detection alarms tested live | 2 (root sign-in, unauthorized API calls), evidence in the alarm screenshots below |
+| Incident report written (S3 exposure test) | [Read it](docs/incident-report-s3-block-public-access.md) |
 
 ---
 
