@@ -101,8 +101,8 @@ flowchart LR
 - AWS Organization with three accounts across two OUs.
 - AWS Config with the managed **CIS Critical Security Controls v8 (IG3)** conformance pack deployed to the workload account.
 
-![Organization structure](docs/images/01-org-structure.png)
-![Config conformance pack](docs/images/03-config-conformance-pack.png)
+![Organization structure](Files/images/01-org-structure.png)
+![Config conformance pack](Files/images/03-config-conformance-pack.png)
 
 ### 2. Centralised, tamper-resistant logging
 
