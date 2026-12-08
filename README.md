@@ -9,7 +9,7 @@ A hands-on project that builds the security foundation of a real AWS environment
 | **Focus** | Cloud security engineering, detection, and incident response |
 | **Built with** | AWS Organizations, CloudTrail, KMS, S3, CloudWatch, SNS, GuardDuty, EventBridge, Lambda, AWS Config, Athena |
 | **Status** | Logging, detection, automated response, a preventive guardrail, and identity controls complete. Terraform and further hardening next |
-| **Author** | David Oluyomi, SOC analyst moving into cloud security engineering |
+| **Author** | David Oluyomi, SOC analyst and cloud security engineering |
 | **Certifications** | CompTIA Security+, AWS Certified Solutions Architect – Associate |
 
 ---
