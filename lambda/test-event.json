@@ -1,0 +1,12 @@
+{
+  "detail": {
+    "type": "Policy:S3/BucketBlockPublicAccessDisabled",
+    "accountId": "123456789012",
+    "severity": 2,
+    "resource": {
+      "s3BucketDetails": [
+        {"name": "<TEST_BUCKET_NAME>"}
+      ]
+    }
+  }
+}
