@@ -25,6 +25,7 @@ A hands-on project that builds the security foundation of a real AWS environment
 | Detection alarms tested live | 3 (root sign-in, unauthorized API calls, IAM changes), evidence in the screenshots below |
 | Incident report written (S3 exposure test) | [Read it](docs/incident-report-s3-block-public-access.md) |
 | Incident report written (Unauthorized api calls) | [Read it](docs/incident-report-unauthorized-api-calls.md) |
+| Incident report written (Root sign in) | [Read it](docs/incident-report-root-sign-in.md) |
 | Preventive control | SCP blocks changes to S3 Block Public Access, with the remediation role exempted and verified |
 | Identity controls tested | External access analysis, a permission boundary, and an MFA-protected role, each with before and after evidence |
 
