@@ -1,0 +1,15 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [
+    {
+      "Sid": "org-only",
+      "Effect": "Allow",
+      "Principal": "*",
+      "Action": "sqs:SendMessage",
+      "Resource": "arn:aws:sqs:us-east-1:<WORKLOAD_ACCOUNT_ID>:<QUEUE_NAME>",
+      "Condition": {
+        "StringEquals": {"aws:PrincipalOrgID": "<ORG_ID>"}
+      }
+    }
+  ]
+}
