@@ -1,0 +1,22 @@
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+!*.tfvars.example
+tfplan
+*.tfplan
+crash.log
+crash.*.log
+*.zip
+
+# Credentials and local config
+.aws/
+.env
+*.pem
+*.key
+
+# Helper scripts and editor files
+run.sh
+.DS_Store
+.vscode/

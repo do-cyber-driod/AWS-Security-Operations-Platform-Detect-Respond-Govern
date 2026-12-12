@@ -1,0 +1,7 @@
+management_account_id = "<MGMT_ACCOUNT_ID>"
+security_account_id   = "<SECURITY_ACCOUNT_ID>"
+workload_account_id   = "<WORKLOAD_ACCOUNT_ID>"
+log_bucket_name       = "<LOG_BUCKET>"
+trail_name            = "<TRAIL_NAME>"
+kms_key_id            = "<KMS_KEY_ID>"
+cw_log_group_name     = "<CW_LOG_GROUP_NAME>"
