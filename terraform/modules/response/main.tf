@@ -11,7 +11,7 @@ data "archive_file" "lambda" {
   output_path = "${path.module}/lambda_function.zip"
 
   source {
-    content  = file("~/Documents/PROJETS/AWS/repo-additions/lambda/s3_block_public_access_fix.py")
+    content  = file("${path.root}/../lambda/s3_block_public_access_fix.py")
     filename = "lambda_function.py"
   }
 }
