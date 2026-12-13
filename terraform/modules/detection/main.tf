@@ -44,6 +44,7 @@ locals {
 }
 
 resource "aws_sns_topic" "alerts" {
+  #checkov:skip=CKV_AWS_26:Known gap. CloudWatch alarms cannot publish to a topic encrypted with the AWS managed key. Needs a customer-managed key policy for CloudWatch
   name = var.topic_name
 }
 

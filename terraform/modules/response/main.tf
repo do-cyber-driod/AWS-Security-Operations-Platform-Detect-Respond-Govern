@@ -92,11 +92,18 @@ resource "aws_iam_role_policy_attachment" "lambda_logs" {
 
 # ---------------------------------------------------------------- Lambda function and logs
 resource "aws_cloudwatch_log_group" "lambda" {
+  #checkov:skip=CKV_AWS_158:Known gap. Default encryption in use. A customer-managed key adds cost and a key policy to maintain
   name              = "/aws/lambda/${local.function_name}"
   retention_in_days = 365
 }
 
 resource "aws_lambda_function" "fix" {
+  #checkov:skip=CKV_AWS_116:Known gap. No dead-letter queue. Failures are visible in CloudWatch Logs
+  #checkov:skip=CKV_AWS_117:Function only calls AWS APIs. A VPC would need NAT or endpoints and adds cost
+  #checkov:skip=CKV_AWS_173:Environment variable holds a non-secret topic ARN
+  #checkov:skip=CKV_AWS_272:Code signing needs an AWS Signer profile and is out of scope for a lab
+  #checkov:skip=CKV_AWS_50:Single function with one call path. X-Ray adds cost and permissions without clear benefit here
+  #checkov:skip=CKV_AWS_115:Single low-volume trigger. Reserved concurrency would consume shared account capacity
   function_name = local.function_name
   role          = aws_iam_role.lambda.arn
   handler       = "lambda_function.lambda_handler"

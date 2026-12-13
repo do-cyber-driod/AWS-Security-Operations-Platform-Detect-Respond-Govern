@@ -61,6 +61,9 @@ resource "aws_kms_alias" "trail" {
 
 # ---------------------------------------------------------------- S3 log bucket
 resource "aws_s3_bucket" "logs" {
+  #checkov:skip=CKV2_AWS_62:No consumers need object event notifications
+  #checkov:skip=CKV_AWS_18:Known gap. Server access logging needs a dedicated access-log bucket. Planned
+  #checkov:skip=CKV_AWS_144:Known gap. Cross-region replication is out of scope for a single-region lab
   provider = aws.security
   bucket   = var.log_bucket_name
 }
@@ -154,6 +157,7 @@ resource "aws_s3_bucket_policy" "logs" {
 }
 # ---------------------------------------------------------------- CloudWatch Logs delivery (management account)
 resource "aws_cloudwatch_log_group" "trail" {
+  #checkov:skip=CKV_AWS_158:Known gap. Needs a dedicated customer-managed key and a CloudWatch Logs key policy. Planned
   provider          = aws.management
   name              = var.cw_log_group_name
   retention_in_days = 365
@@ -195,6 +199,7 @@ resource "aws_iam_role" "trail_cloudwatch" {
 
 # ---------------------------------------------------------------- Organization trail
 resource "aws_cloudtrail" "org" {
+  #checkov:skip=CKV_AWS_252:Delivery problems are caught by CloudWatch alarms so no SNS notification is needed
   provider = aws.management
 
   name                          = var.trail_name
