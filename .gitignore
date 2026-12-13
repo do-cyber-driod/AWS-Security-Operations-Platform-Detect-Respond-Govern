@@ -20,3 +20,7 @@ crash.*.log
 run.sh
 .DS_Store
 .vscode/
+# Python virtual environment
+.venv/
+venv/
+__pycache__/

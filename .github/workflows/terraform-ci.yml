@@ -54,4 +54,4 @@ jobs:
 
       - name: Scan Terraform
         # --soft-fail keeps the job green while findings are triaged. Remove it in Step 6.
-        run: checkov -d terraform --framework terraform --compact --soft-fail
+        run: checkov -d terraform --framework terraform --compact

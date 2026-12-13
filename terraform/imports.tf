@@ -186,3 +186,7 @@ import {
   to = module.guardrail.aws_organizations_policy_attachment.protect_s3_bpa_workload
   id = "${var.workload_ou_id}:${var.scp_protect_s3_bpa_id}"
 }
+import {
+  to = module.logging.aws_s3_bucket_server_side_encryption_configuration.logs
+  id = var.log_bucket_name
+}

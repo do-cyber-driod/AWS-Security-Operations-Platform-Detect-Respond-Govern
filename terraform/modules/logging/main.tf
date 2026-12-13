@@ -12,6 +12,8 @@ locals {
 resource "aws_kms_key" "trail" {
   provider = aws.security
 
+  enable_key_rotation = true
+
   policy = jsonencode({
     Version = "2012-10-17"
     Id      = "key-consolepolicy-3"
@@ -98,6 +100,10 @@ resource "aws_s3_bucket_lifecycle_configuration" "logs" {
       days          = 90
       storage_class = "GLACIER_IR"
     }
+
+    abort_incomplete_multipart_upload {
+      days_after_initiation = 7
+    }
   }
 }
 
@@ -148,8 +154,21 @@ resource "aws_s3_bucket_policy" "logs" {
 }
 # ---------------------------------------------------------------- CloudWatch Logs delivery (management account)
 resource "aws_cloudwatch_log_group" "trail" {
-  provider = aws.management
-  name     = var.cw_log_group_name
+  provider          = aws.management
+  name              = var.cw_log_group_name
+  retention_in_days = 365
+}
+
+resource "aws_s3_bucket_server_side_encryption_configuration" "logs" {
+  provider = aws.security
+  bucket   = aws_s3_bucket.logs.id
+
+  rule {
+    apply_server_side_encryption_by_default {
+      sse_algorithm     = "aws:kms"
+      kms_master_key_id = aws_kms_key.trail.arn
+    }
+  }
 }
 
 resource "aws_iam_role" "trail_cloudwatch" {

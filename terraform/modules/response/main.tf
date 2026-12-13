@@ -18,7 +18,8 @@ data "archive_file" "lambda" {
 
 # ---------------------------------------------------------------- Notifications
 resource "aws_sns_topic" "alerts" {
-  name = "security-alerts"
+  name              = "security-alerts"
+  kms_master_key_id = "alias/aws/sns"
 }
 
 resource "aws_sns_topic_subscription" "email" {
@@ -91,7 +92,8 @@ resource "aws_iam_role_policy_attachment" "lambda_logs" {
 
 # ---------------------------------------------------------------- Lambda function and logs
 resource "aws_cloudwatch_log_group" "lambda" {
-  name = "/aws/lambda/${local.function_name}"
+  name              = "/aws/lambda/${local.function_name}"
+  retention_in_days = 365
 }
 
 resource "aws_lambda_function" "fix" {
